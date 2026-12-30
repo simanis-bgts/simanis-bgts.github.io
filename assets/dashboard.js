@@ -23,6 +23,7 @@ function hariIni(){var d=new Date();return new Date(d-d.getTimezoneOffset()*6e4)
 ISI.data.forEach(function(a){['no','ag','ph','pm','go','lo','kl','ja','li','py','st','tt'].forEach(function(f){a[f]=a[f]||''});
   a.s.forEach(function(x){['n','s','t','h'].forEach(function(f){x[f]=x[f]||''})});a.p.forEach(function(x){['j','n','t','g','i','c','kp','st','ke'].forEach(function(f){x[f]=x[f]||''});x.l=x.l||[]})});
 var MURNI=JSON.stringify(ISI.data),MURNILK=JSON.stringify(ISI.lk),LK=ISI.lk,ALK={},DATA=ISI.data,UT=[],TH=[],PIL={go:'Klasifikasi Pemohon',lo:'Lokasi',kl:'Klasifikasi Permasalahan',li:'Lingkup',ja:'Jenis Agenda',g:'Kegiatan',j:'Produk',kp:'Kategori Produk',c:'Keterangan'},ISIPIL={};
+var TIM={Geoteknik:'Tim Geoteknik dan Terowongan',Struktur:'Tim Struktur'};
 function tidak(p){return /^tidak ditindaklanjuti/i.test(p.g)}
 function tl(a){return a.p.filter(function(p){return !tidak(p)})}
 // Satu tindak lanjut bisa menghasilkan beberapa produk; yang dihitung urutannya, bukan baris produknya.
@@ -39,7 +40,9 @@ function cocok(x,a){if(!a)return[];var i=nke(x.ke),r=i<0?[]:a.p.filter(function(
 var ALIAS=ISI.alias||{};
 function bakuL(l){return l.map(function(n){return ALIAS[n]||n}).filter(function(n,i,a){return a.indexOf(n)===i})}
 function bakuS(t){return bakuL((t||'').split(',').map(function(n){return n.trim()}).filter(Boolean)).join(', ')}
-function siapkan(){DATA.forEach(function(a){a.p.forEach(function(p){p.l=bakuL(p.l);p.i=bakuS(p.i)})});LK.forEach(function(x){x.l=bakuL(x.l);x.i=bakuS(x.i)});ALK={};LK.forEach(function(x){(ALK[x.k]=ALK[x.k]||[]).push(x)});DATA.forEach(function(a){(ALK[a.k]||[]).forEach(function(x){x.p=cocok(x,a)})});LK.forEach(function(x){x.p=x.p||[];x.cari=[x.k,x.h,x.l.join(' '),x.i,x.n].join(' ').toLowerCase()});UT=DATA.filter(function(a){return a.kl});TH=Object.keys(hitung(DATA,function(a){return a.y})).map(Number).sort();
+var TP={};
+function timPic(){var m={},o={};DATA.forEach(function(a){a.p.forEach(function(p){if(!p.i||p.i.indexOf(',')>=0||!TIM[p.kp])return;var v=m[p.i]||(m[p.i]={Geoteknik:0,Struktur:0});v[p.kp]++})});Object.keys(m).forEach(function(n){var g=m[n].Geoteknik,s=m[n].Struktur;if(g+s>=3&&Math.max(g,s)/(g+s)>=.8)o[n]=g>s?'Geoteknik':'Struktur'});return Object.assign(o,ISI.tim)}
+function siapkan(){DATA.forEach(function(a){a.p.forEach(function(p){p.l=bakuL(p.l);p.i=bakuS(p.i)})});LK.forEach(function(x){x.l=bakuL(x.l);x.i=bakuS(x.i);if(/^-+$/.test(x.i))x.i=''});ALK={};LK.forEach(function(x){(ALK[x.k]=ALK[x.k]||[]).push(x)});DATA.forEach(function(a){(ALK[a.k]||[]).forEach(function(x){x.p=cocok(x,a)})});LK.forEach(function(x){x.p=x.p||[];x.cari=[x.k,x.h,x.l.join(' '),x.i,x.n].join(' ').toLowerCase()});LK.forEach(function(x){x.oto=x.st==='Berlangsung'&&!x.i&&!x.tetap&&x.t&&x.t<hariIni()&&!x.p.some(function(p){return p.st==='Berlangsung'})||x.oto&&x.st==='Selesai';if(x.oto)x.st='Selesai'});TP=timPic();LK.forEach(function(x){if(x.mt!==undefined||x.st!=='Berlangsung')return;var d=x.i.split(',').map(function(n){return n.trim()}).filter(Boolean),t=['Geoteknik','Struktur'].filter(function(k){return x.p.some(function(p){return p.kp===k})});if(d.length<2||t.length!==1)return;var l=t[0]==='Struktur'?'Geoteknik':'Struktur';if(d.some(function(n){return(TP[n]||l)===l}))x.mt=l});UT=DATA.filter(function(a){return a.kl});TH=Object.keys(hitung(DATA,function(a){return a.y})).map(Number).sort();
   DATA.forEach(function(a){a.stt=status(a);a.cari=[a.k,a.ag,a.ph,a.pm,a.lo,a.kl,a.py].concat(a.s.map(function(x){return x.n+' '+x.h}),a.p.map(function(x){return x.n+' '+x.l.join(' ')+' '+x.i+' '+x.j})).join(' ').toLowerCase()})}
 function cariKode(k){k=k.trim().toUpperCase();return DATA.find(function(a){return a.k===k})}
 // ---------- unduh ----------
