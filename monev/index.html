@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monitoring dan Evaluasi | SIMANIS - BGTS</title>
+  <meta name="description" content="Sistem Pelayanan Advis Teknis, Balai Geoteknik, Terowongan, dan Struktur.">
+  <link rel="icon" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/data.css">
+</head>
+<body>
+  <a class="lewati" href="#konten">Lewati ke konten utama</a>
+  <header>
+    <div class="wadah">
+      <div class="atas">
+        <a class="logo" href="../"><img src="../assets/logo-bgts.png" alt="Beranda SIMANIS - BGTS" width="750" height="481"></a>
+        <div class="nama">
+          <p class="judul">Sistem Pelayanan Advis Teknis <span class="lencana">SIMANIS</span></p>
+          <p>Balai Geoteknik, Terowongan, dan Struktur &mdash; Kementerian Pekerjaan Umum</p>
+        </div>
+        <div class="jam" id="jam" hidden><b></b><span></span></div>
+      </div>
+      <nav aria-label="Navigasi utama"><a href="../">Beranda</a><a href="../dashboard/">Dashboard</a><a href="../tracking/">Tracking</a><a href="../peminjaman-software/">Software</a><a href="../modul-internal/">Modul Internal</a></nav>
+    </div>
+  </header>
+  <main id="konten" class="wadah">
+<h1>Monitoring dan Evaluasi Layanan Advis Teknis</h1>
+ <form class="kotak sempit" id="f-monev" novalidate><p class="ket">Dalam rangka monitoring dan evaluasi pelaksanaan rekomendasi atau saran yang diberikan BGTS pada kegiatan advis teknis, dimohon kesediaan Bapak/Ibu untuk mengisi formulir ini. Data dan informasi yang disampaikan bersifat rahasia dan hanya digunakan untuk peningkatan mutu layanan advis teknis BGTS.</p>
+ <div class="form" style="margin-top:18px"><label class="penuh">Kode tracking<input id="v-k" maxlength="40" placeholder="Contoh: 12342026ABCDE" autocapitalize="characters" autocomplete="off"></label>
+ <fieldset><legend>Apakah rekomendasi atau saran yang diberikan BGTS telah atau sedang dilaksanakan?</legend><div class="pilih"><label><input type="radio" name="vl" value="Dilaksanakan Seluruhnya">Dilaksanakan seluruhnya</label><label><input type="radio" name="vl" value="Dilaksanakan Sebagian">Dilaksanakan sebagian</label><label><input type="radio" name="vl" value="Tidak Dilaksanakan">Tidak dilaksanakan</label><label><input type="radio" name="vl" value="Baru Akan Dilaksanakan">Baru akan dilaksanakan</label></div></fieldset>
+ <label class="penuh">Apa kendala yang Anda hadapi dalam pelaksanaan rekomendasi atau saran dari BGTS?<textarea id="v-n" rows="4" maxlength="2000" placeholder="Tulis Tidak ada kalau tidak ada kendala"></textarea></label>
+ <label class="penuh">Saran atau masukan lainnya untuk peningkatan mutu layanan advis teknis BGTS<textarea id="v-s" rows="4" maxlength="2000"></textarea></label></div>
+ <p class="galat" id="v-g" role="alert"></p><p class="ok" id="v-ok" role="status"></p><button class="tbl utama">Kirim jawaban</button></form><div class="kotak sempit" id="tutup" hidden><h2>Formulir belum bisa dipakai</h2><p>Untuk sementara, isi lewat <a href="https://docs.google.com/forms/d/e/1FAIpQLSdGhbqgGk-OvL_HBsi4g-d8gadT9O6VOqXpReRbUiSwpM7Mow/viewform">formulir ini</a> atau <a href="https://wa.me/6281120201675?text=Halo%20Layanan%20BGTS%2C%20saya%20memerlukan%20bantuan%20terkait%20layanan%20advis%20teknis.">hubungi BGTS lewat WhatsApp</a>.</p></div>
+  </main>
+  <footer>
+    <div class="wadah">
+      <p>&copy; 2026 Balai Geoteknik, Terowongan, dan Struktur</p>
+      <p class="kontak">
+        <a href="https://binamarga.pu.go.id/balai-gts">Situs web</a>
+        <a href="https://www.instagram.com/pu_bm_bgts/">Instagram</a>
+        <a href="https://wa.me/6281120201675?text=Halo%20Layanan%20BGTS%2C%20saya%20memerlukan%20bantuan%20terkait%20layanan%20advis%20teknis.">WhatsApp</a>
+      </p>
+    </div>
+  </footer>
+  <script src="../assets/jam.js"></script>
+  <script src="../assets/umum.js"></script>
+  <script src="../assets/monev.js"></script>
+</body>
+</html>
