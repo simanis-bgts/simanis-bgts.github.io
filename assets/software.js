@@ -1,0 +1,8 @@
+(async function(){'use strict';var D,B=hariIni().slice(0,7),L=['PLAXIS 2D Ultimate','PLAXIS 3D Ultimate'],N=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+try{D=await data('software')}catch(e){$('g').textContent=e.message;return}
+tabel($('ts'),[['No','Software','Jenis lisensi','Maintenance','Berakhir']].concat(D.software.map(function(x,i){var s=x.berakhir&&x.berakhir<hariIni()?'Tidak aktif':x.status;return[String(i+1),x.nama,x.lisensi,s?lencana(s,s==='Aktif'):'-',tgl(x.berakhir)]})));
+function akhir(x){var d=new Date(x.mulai+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+x.lama-1);return d.toISOString().slice(0,10)}
+function gambar(){var a=B.split('-'),n=new Date(Date.UTC(+a[0],+a[1],0)).getUTCDate(),r=[['Hari','Tanggal'].concat(L)];$('jb').textContent=N[a[1]-1]+' '+a[0];$('bl').disabled=B<='2023-08';
+ for(var i=1;i<=n;i++)(function(d){var w=new Date(d+'T12:00:00Z'),h=w.getUTCDay();r.push([w.toLocaleDateString('id-ID',{weekday:'long',timeZone:'UTC'}),tgl(d)].concat(L.map(function(s){var m=D.jadwal.filter(function(x){return x.software===s&&x.mulai<=d&&akhir(x)>=d});return m.length?(m.some(function(x){return x.status!=='Diajukan'})?'Terisi':'Menunggu persetujuan'):(h===1||h===2)&&d>='2025-02-01'?el('span','cadang','Dicadangkan untuk BGTS'):''})))})(B+'-'+('0'+i).slice(-2));tabel($('tj'),r)}
+function geser(n){var a=B.split('-');B=new Date(Date.UTC(+a[0],a[1]-1+n,1)).toISOString().slice(0,7);gambar()}
+$('bl').onclick=function(){geser(-1)};$('bd').onclick=function(){geser(1)};$('bi').onclick=function(){B=hariIni().slice(0,7);gambar()};gambar();$('per').textContent='Data per '+tgl(D.per)+'.'})();

@@ -7,58 +7,56 @@
   <meta name="description" content="Sistem Pelayanan Advis Teknis, Balai Geoteknik, Terowongan, dan Struktur.">
   <link rel="icon" href="assets/favicon.png">
   <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/data.css">
 </head>
 <body>
   <a class="lewati" href="#konten">Lewati ke konten utama</a>
   <header>
     <div class="wadah">
       <div class="atas">
-        <a class="logo" href="index.html"><img src="assets/logo-bgts.png" alt="Beranda SIMANIS - BGTS" width="750" height="481"></a>
+        <a class="logo" href="./"><img src="assets/logo-bgts.png" alt="Beranda SIMANIS - BGTS" width="750" height="481"></a>
         <div class="nama">
           <h1 class="judul">Sistem Pelayanan Advis Teknis <span class="lencana">SIMANIS</span></h1>
           <p>Balai Geoteknik, Terowongan, dan Struktur &mdash; Kementerian Pekerjaan Umum</p>
         </div>
         <div class="jam" id="jam" hidden><b></b><span></span></div>
       </div>
-      <nav aria-label="Navigasi utama">
-        <a href="index.html" aria-current="page">Beranda</a>
-        <a href="modul-internal/index.html">Modul Internal</a>
-        <a href="peminjaman-software/index.html">Peminjaman Software</a>
-      </nav>
+      <nav aria-label="Navigasi utama"><a href="./" aria-current=page>Beranda</a><a href="dashboard/">Dashboard</a><a href="tracking/">Tracking</a><a href="peminjaman-software/">Software</a><a href="modul-internal/">Modul Internal</a></nav>
     </div>
   </header>
   <main id="konten" class="wadah">
+
     <section>
       <h2>Layanan advis teknis</h2>
       <ul class="menu">
-        <li><a class="kartu" href="https://s.pu.go.id/OTc1/TrackingStatusAdvisTeknis" target="_blank" rel="noopener">
+        <li><a class="kartu" href="tracking/">
           <span class="ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></span>
-          <span><strong>Tracking<span class="sr"> (buka di tab baru)</span></strong><small>Lihat status perkembangan advis teknis</small></span>
+          <span><strong>Tracking</strong><small>Lihat status perkembangan advis teknis</small></span>
         </a></li>
         <li><a class="kartu" href="https://s.pu.go.id/OTc1/SurveiKepuasanAdvisTeknisBGTS" target="_blank" rel="noopener">
           <span class="ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2-5.6-3.2L6.400 20l1.300-6.200L3 9.500l6.300-.7z"/></svg></span>
           <span><strong>Survei Kepuasan Layanan<span class="sr"> (buka di tab baru)</span></strong><small>Isi kuesioner kepuasan pelanggan</small></span>
         </a></li>
-        <li><a class="kartu" href="https://s.pu.go.id/OTc1/MonitoringEvaluasiLayananAdvisTeknis" target="_blank" rel="noopener">
+        <li><a class="kartu" href="https://docs.google.com/forms/d/e/1FAIpQLSdGhbqgGk-OvL_HBsi4g-d8gadT9O6VOqXpReRbUiSwpM7Mow/viewform" target="_blank" rel="noopener">
           <span class="ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H6v17h12V4h-3"/><path d="M9 2.500h6v3.500H9zM9 13.500l2.200 2.200 4-4.200"/></svg></span>
           <span><strong>Monitoring dan Evaluasi<span class="sr"> (buka di tab baru)</span></strong><small>Laporkan pelaksanaan rekomendasi BGTS</small></span>
         </a></li>
-        <li><a class="kartu" href="https://s.pu.go.id/OTc1/InformasiPublikLayananAdvisTeknis" target="_blank" rel="noopener">
+        <li><a class="kartu" href="dashboard/">
           <span class="ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.500v.1"/></svg></span>
-          <span><strong>Informasi Publik<span class="sr"> (buka di tab baru)</span></strong><small>Buka informasi publik layanan advis teknis</small></span>
+          <span><strong>Dashboard dan Informasi Publik</strong><small>Grafik dan tabel bulanan layanan advis teknis</small></span>
         </a></li>
       </ul>
     </section>
     <section>
       <h2>Modul BGTS</h2>
       <ul class="menu">
-        <li><a class="kartu" href="modul-internal/index.html">
+        <li><a class="kartu" href="modul-internal/">
           <span class="ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 2.800-6 6.500-6s6.500 2 6.500 6M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500c2.200.8 3.500 2.600 3.500 5.500"/></svg></span>
-          <span><strong>Modul Internal BGTS</strong><small>Input surat, input produk, rekap, dan format standar</small></span>
+          <span><strong>Modul Internal BGTS</strong><small>Untuk petugas BGTS</small></span>
         </a></li>
-        <li><a class="kartu" href="peminjaman-software/index.html">
+        <li><a class="kartu" href="peminjaman-software/">
           <span class="ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10H5zM2.500 19h19"/></svg></span>
-          <span><strong>Peminjaman Software BGTS</strong><small>Daftar software, formulir, jadwal, dan installer</small></span>
+          <span><strong>Peminjaman Software BGTS</strong><small>Daftar software dan jadwal penggunaan</small></span>
         </a></li>
       </ul>
     </section>

@@ -3,54 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Peminjaman Software BGTS | SIMANIS - BGTS</title>
+  <title>Software | SIMANIS - BGTS</title>
   <meta name="description" content="Sistem Pelayanan Advis Teknis, Balai Geoteknik, Terowongan, dan Struktur.">
-  <meta name="robots" content="noindex">
   <link rel="icon" href="../assets/favicon.png">
   <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/data.css">
 </head>
 <body>
   <a class="lewati" href="#konten">Lewati ke konten utama</a>
   <header>
     <div class="wadah">
       <div class="atas">
-        <a class="logo" href="../index.html"><img src="../assets/logo-bgts.png" alt="Beranda SIMANIS - BGTS" width="750" height="481"></a>
+        <a class="logo" href="../"><img src="../assets/logo-bgts.png" alt="Beranda SIMANIS - BGTS" width="750" height="481"></a>
         <div class="nama">
           <p class="judul">Sistem Pelayanan Advis Teknis <span class="lencana">SIMANIS</span></p>
           <p>Balai Geoteknik, Terowongan, dan Struktur &mdash; Kementerian Pekerjaan Umum</p>
         </div>
         <div class="jam" id="jam" hidden><b></b><span></span></div>
       </div>
-      <nav aria-label="Navigasi utama">
-        <a href="../index.html">Beranda</a>
-        <a href="../modul-internal/index.html">Modul Internal</a>
-        <a href="../peminjaman-software/index.html" aria-current="page">Peminjaman Software</a>
-      </nav>
+      <nav aria-label="Navigasi utama"><a href="../">Beranda</a><a href="../dashboard/">Dashboard</a><a href="../tracking/">Tracking</a><a href="../peminjaman-software/" aria-current=page>Software</a><a href="../modul-internal/">Modul Internal</a></nav>
     </div>
   </header>
   <main id="konten" class="wadah">
-    <h1>Peminjaman Software</h1>
-    <section>
-      <h2>Layanan software</h2>
-      <ul class="menu">
-        <li><a class="kartu" href="https://s.pu.go.id/OTc1/RekapSoftwareBGTS" target="_blank" rel="noopener">
-          <span class="ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 5h17v14h-17zM3.500 10h17M3.500 14.500h17M9.500 5v14"/></svg></span>
-          <span><strong>Rekap Software<span class="sr"> (buka di tab baru)</span></strong><small>Daftar software BGTS</small></span>
-        </a></li>
-        <li><a class="kartu" href="https://s.pu.go.id/OTc1/FormulirPeminjamanSoftwareBGTS" target="_blank" rel="noopener">
-          <span class="ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 1-4.500L16.500 4 20 7.500 8.500 19z"/><path d="m14 6.500 3.500 3.500"/></svg></span>
-          <span><strong>Formulir Peminjaman Software<span class="sr"> (buka di tab baru)</span></strong><small>Khusus software dengan lisensi cloud</small></span>
-        </a></li>
-        <li><a class="kartu" href="https://s.pu.go.id/OTc1/JadwalPenggunaanSoftwareBGTS" target="_blank" rel="noopener">
-          <span class="ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.500h16M8.500 3.500V7M15.500 3.500V7"/></svg></span>
-          <span><strong>Jadwal Penggunaan Software<span class="sr"> (buka di tab baru)</span></strong><small>Cek jadwal sebelum meminjam</small></span>
-        </a></li>
-        <li><a class="kartu" href="https://s.pu.go.id/OTc1/InstallerSoftwareBGTS" target="_blank" rel="noopener">
-          <span class="ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M4 20h16"/></svg></span>
-          <span><strong>Installer Software<span class="sr"> (buka di tab baru)</span></strong><small>Folder berkas instalasi</small></span>
-        </a></li>
-      </ul>
-    </section>
+<h1>Software BGTS</h1><p class="galat" id="g" role="alert"></p>
+<div class="kotak"><h2>Daftar software</h2><div class="gulir"><table id="ts"></table></div></div>
+<div class="kotak"><div class="kepala"><h2>Jadwal penggunaan, <span id="jb" aria-live="polite"></span></h2><div class="aksi"><button class="tbl" id="bl">Bulan lalu</button><button class="tbl" id="bi">Bulan ini</button><button class="tbl" id="bd">Bulan depan</button></div></div><div class="gulir"><table id="tj"></table></div><p class="ket">Senin dan Selasa dicadangkan untuk BGTS, dan boleh diajukan unit kerja lain kalau belum ada pengguna BGTS. <span id="per"></span></p></div>
+<div class="kotak"><h2>Mengajukan peminjaman</h2><p>Dari jaringan kantor, isi Formulir Peminjaman Software di SIMANIS. Dari luar kantor, <a href="https://wa.me/6281120201675?text=Halo%20Layanan%20BGTS%2C%20saya%20memerlukan%20bantuan%20terkait%20layanan%20advis%20teknis.">hubungi BGTS lewat WhatsApp</a>.</p></div>
   </main>
   <footer>
     <div class="wadah">
@@ -63,5 +41,7 @@
     </div>
   </footer>
   <script src="../assets/jam.js"></script>
+  <script src="../assets/umum.js"></script>
+  <script src="../assets/software.js"></script>
 </body>
 </html>
