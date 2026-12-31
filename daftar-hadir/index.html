@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daftar Hadir Rapat | SIMANIS - BGTS</title>
+  <meta name="description" content="Sistem Pelayanan Advis Teknis, Balai Geoteknik, Terowongan, dan Struktur.">
+  <link rel="icon" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/data.css">
+</head>
+<body>
+  <a class="lewati" href="#konten">Lewati ke konten utama</a>
+  <header>
+    <div class="wadah">
+      <div class="atas">
+        <a class="logo" href="../"><img src="../assets/logo-bgts.png" alt="Beranda SIMANIS - BGTS" width="750" height="481"></a>
+        <div class="nama">
+          <p class="judul">Sistem Pelayanan Advis Teknis <span class="lencana">SIMANIS</span></p>
+          <p>Balai Geoteknik, Terowongan, dan Struktur<br>Direktorat Bina Teknik Jalan dan Jembatan<br>Direktorat Jenderal Bina Marga - Kementerian Pekerjaan Umum</p>
+        </div>
+        <div class="jam" id="jam" hidden><b></b><span></span></div>
+      </div>
+      <nav aria-label="Navigasi utama"><a href="../">Beranda</a><a href="../dashboard/">Dashboard</a><a href="../tracking/">Tracking</a><a href="../peminjaman-software/">Software</a><a href="http://10.148.1.217:8080/">Modul Internal</a></nav>
+    </div>
+  </header>
+  <main id="konten" class="wadah">
+<h1>Daftar Hadir Rapat Advis Teknis</h1>
+ <form class="kotak sempit" id="f-hadir" novalidate><p class="ket">Isi satu kali untuk setiap rapat yang diikuti. Data ini hanya dipakai untuk administrasi rapat BGTS.</p>
+ <div class="form" style="margin-top:18px"><label class="penuh">Judul kegiatan rapat<textarea id="h-j" rows="2" maxlength="400" placeholder="Sesuai undangan atau info rapat"></textarea></label>
+ <label class="penuh">Nama<input id="h-n" autocomplete="name" maxlength="100"></label>
+ <label class="penuh">Unit kerja<input id="h-u" autocomplete="organization" maxlength="150"></label>
+ <label class="penuh">Jabatan<input id="h-b" autocomplete="organization-title" maxlength="150"></label>
+ <label class="penuh">Email<input id="h-e" type="email" autocomplete="email" maxlength="120"></label></div>
+ <p class="galat" id="h-g" role="alert"></p><p class="ok" id="h-ok" role="status"></p><button class="tbl utama">Kirim kehadiran</button></form>
+<div class="kotak sempit" id="tutup" hidden><h2>Daftar hadir belum bisa dipakai</h2><p>Untuk sementara, sampaikan kehadiran Anda kepada petugas rapat atau <a href="https://wa.me/6281120201675?text=Halo%20Layanan%20BGTS%2C%20saya%20memerlukan%20bantuan%20terkait%20layanan%20advis%20teknis.">hubungi BGTS lewat WhatsApp</a>.</p></div>
+  </main>
+  <footer>
+    <div class="wadah">
+      <p>&copy; 2026 Balai Geoteknik, Terowongan, dan Struktur</p>
+      <p class="kontak">
+        <a href="https://binamarga.pu.go.id/balai-gts">Situs web</a>
+        <a href="https://www.instagram.com/pu_bm_bgts/">Instagram</a>
+        <a href="https://wa.me/6281120201675?text=Halo%20Layanan%20BGTS%2C%20saya%20memerlukan%20bantuan%20terkait%20layanan%20advis%20teknis.">WhatsApp</a>
+      </p>
+    </div>
+  </footer>
+  <script src="../assets/jam.js"></script>
+  <script src="../assets/umum.js"></script>
+  <script src="../assets/hadir.js"></script>
+</body>
+</html>
